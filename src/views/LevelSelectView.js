@@ -1,4 +1,5 @@
 import { PRESET_PUZZLES } from '../engine/PresetPuzzles.js';
+import { MONTHLY_PACK_MONTH, MONTHLY_PUZZLES } from '../engine/MonthlyPuzzles.js';
 import { AccountBox } from '../components/AccountBox.js';
 import { openKisekae } from '../components/KisekaeModal.js';
 import { account, getProgress } from '../cloud/store.js';
@@ -6,7 +7,7 @@ import { Storage } from '../utils/Storage.js';
 import { sounds } from '../utils/SoundManager.js';
 import { monkeySvg } from '../utils/monkey.js';
 import { REWARDS, currentOutfit, earnedRewards } from '../utils/rewards.js';
-import { t, translateTitle, toggleLanguage } from '../utils/i18n.js';
+import { t, translateTitle, toggleLanguage, formatMonthLabel } from '../utils/i18n.js';
 
 const FILTERS = [
   { id: 'All', key: 'filterAll' },
@@ -64,7 +65,12 @@ export class LevelSelectView {
     const filteredPresets = this.activeFilter === 'All' 
       ? PRESET_PUZZLES 
       : PRESET_PUZZLES.filter(p => p.difficulty === this.activeFilter);
+    const filteredMonthly = this.activeFilter === 'All'
+      ? MONTHLY_PUZZLES
+      : MONTHLY_PUZZLES.filter(p => p.difficulty === this.activeFilter);
     const clearedCount = PRESET_PUZZLES.filter(p => (progress[p.id] || {}).completed).length;
+    const monthlyClearedCount = MONTHLY_PUZZLES.filter(p => (progress[p.id] || {}).completed).length;
+    const monthLabel = formatMonthLabel(MONTHLY_PACK_MONTH);
     const earned = earnedRewards(progress);
     const kisekaeLabel = t('kisekaeOpenLabel', { total: REWARDS.length, earned: earned.size });
 
@@ -109,6 +115,31 @@ export class LevelSelectView {
         </div>
 
         <div class="home-main">
+          ${filteredMonthly.length > 0 ? `
+          <section class="monthly-levels-section" aria-labelledby="monthly-levels-title">
+            <div class="monthly-heading">
+              <h2 id="monthly-levels-title">${t('monthlyLevelsTitle', { month: monthLabel })}</h2>
+              <span class="monthly-pill">${t('monthlyBadge')}</span>
+            </div>
+            <p class="section-note">${account.loading ? t('loadingRecords') : t('clearedCount', { done: monthlyClearedCount, total: MONTHLY_PUZZLES.length })}</p>
+            <div class="tiles levels-grid">
+              ${filteredMonthly.map(level => {
+                const pData = progress[level.id] || {};
+                return `
+                  <button type="button" class="tile level-card monthly-card diff-${level.difficulty.toLowerCase()} ${pData.completed ? 'completed' : ''}" data-id="${level.id}">
+                    <span class="tile-badge-row">
+                      <span class="tile-badge">${level.difficulty}</span>
+                      <span class="tile-monthly-tag">${monthLabel}</span>
+                    </span>
+                    <span class="tile-title level-title">${translateTitle(level.title)}</span>
+                    <span class="tile-record">${this.renderRecord(pData)}</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </section>
+          ` : ''}
+
           <section aria-labelledby="preset-levels-title">
             <h2 id="preset-levels-title">${t('presetLevelsTitle')}</h2>
             <p class="section-note">${account.loading ? t('loadingRecords') : t('clearedCount', { done: clearedCount, total: PRESET_PUZZLES.length })}</p>

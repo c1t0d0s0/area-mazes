@@ -6,6 +6,7 @@ import { LevelSelectView, getFilterFromSearch } from './views/LevelSelectView.js
 import { GameView } from './views/GameView.js';
 import { EditorView } from './views/EditorView.js';
 import { getPresetModel, PRESET_PUZZLES } from './engine/PresetPuzzles.js';
+import { getMonthlyModel, MONTHLY_PUZZLES } from './engine/MonthlyPuzzles.js';
 import { AreaMazeGenerator } from './engine/AreaMazeGenerator.js';
 import { AreaMazeModel } from './engine/AreaMazeModel.js';
 import { Storage } from './utils/Storage.js';
@@ -81,13 +82,13 @@ class App {
       let model = null;
       if (param && param.type === 'preset') {
         this.currentLevelId = param.id;
-        // Check custom first then preset
+        // Check custom first, then monthly pack, then preset
         const customs = Storage.getCustomLevels();
         const customData = customs.find(c => c.id === param.id);
         if (customData) {
           model = AreaMazeModel.fromJSON(customData);
         } else {
-          model = getPresetModel(param.id);
+          model = getMonthlyModel(param.id) || getPresetModel(param.id);
         }
       } else if (param && param.type === 'random') {
         model = AreaMazeGenerator.generate(param.difficulty || 'Medium');
@@ -116,6 +117,16 @@ class App {
   playNextLevel(currentId) {
     if (!currentId) {
       this.renderView('level_select');
+      return;
+    }
+
+    const monthlyIdx = MONTHLY_PUZZLES.findIndex(p => p.id === currentId);
+    if (monthlyIdx >= 0) {
+      if (monthlyIdx < MONTHLY_PUZZLES.length - 1) {
+        this.renderView('game', { type: 'preset', id: MONTHLY_PUZZLES[monthlyIdx + 1].id });
+      } else {
+        this.renderView('level_select');
+      }
       return;
     }
 

@@ -27,6 +27,8 @@ export const translations = {
     clearBadge: '✓ CLEAR',
     customLevelsTitle: '自作パズル',
     presetLevelsTitle: 'ステージ',
+    monthlyLevelsTitle: '今月の問題（{month}）',
+    monthlyBadge: '毎月更新',
     clearedCount: '{total}問中 {done}問クリア',
     filterLabel: '難易度の切りかえ',
     bestTime: '最短 {time}',
@@ -248,6 +250,8 @@ export const translations = {
     clearBadge: '✓ CLEAR',
     customLevelsTitle: 'Custom Puzzles',
     presetLevelsTitle: 'Levels',
+    monthlyLevelsTitle: 'Monthly Puzzles ({month})',
+    monthlyBadge: 'Refreshed Monthly',
     clearedCount: '{done} of {total} cleared',
     filterLabel: 'Difficulty filter',
     bestTime: 'Best {time}',
@@ -527,6 +531,17 @@ export function t(key, params = {}) {
   return text;
 }
 
+export function formatMonthLabel(ym, lang = null) {
+  const targetLang = lang || getLanguage();
+  const m = /^(\d{4})-(\d{2})$/.exec(ym || '');
+  if (!m) return ym || '';
+  const year = Number(m[1]);
+  const month = Number(m[2]);
+  if (targetLang === 'ja') return `${year}年${month}月`;
+  const names = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  return `${names[month - 1] || m[2]} ${year}`;
+}
+
 /**
  * Translate puzzle title to active language
  */
@@ -537,6 +552,8 @@ export function translateTitle(title, lang = null) {
   if (title === 'マイカスタムパズル') return 'My Custom Puzzle';
 
   let t = title;
+  const isMonthly = t.startsWith('今月の');
+  if (isMonthly) t = t.slice(3);
   t = t.replace(/^入門 (\d+): 基本トレーニング$/, 'Intro $1: Basic Training');
   t = t.replace(/^入門 (\d+): 上下の連鎖$/, 'Intro $1: Vertical Chain');
   t = t.replace(/^初級 (\d+): ステップアップ$/, 'Beginner $1: Stepping Up');
@@ -576,7 +593,7 @@ export function translateTitle(title, lang = null) {
   t = t.replace(/^達人 (\d+):\s*幾何学最高峰のパズル \[第(\d+)型\]$/, 'Master $1: Apex Geometry Challenge [Type $2]');
   t = t.replace(/パズル/g, 'Puzzle');
 
-  return t;
+  return isMonthly ? `Monthly ${t}` : t;
 }
 
 /**

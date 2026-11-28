@@ -7,7 +7,8 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "check:puzzles": "node scripts/check-puzzles.mjs"
+    "check:puzzles": "node scripts/check-puzzles.mjs",
+    "generate:monthly": "node scripts/generate-monthly.mjs"
   },
   "devDependencies": {
     "vite": "^8.1.1"

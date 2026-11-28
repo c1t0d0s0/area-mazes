@@ -8,10 +8,12 @@ import { clean, cleanSettings, mergeRecord } from './records.js';
 // Signed out: progress is kept in this browser's localStorage (src/utils/Storage.js).
 // Signed in with Google: nothing is written to localStorage; progress goes to Firestore (src/cloud/sync.js).
 //
-// Only progress on the preset levels is saved to the account.
+// Only progress on the preset and monthly levels is saved to the account.
 // Custom and random puzzles exist only on this device, so their progress stays on this device too.
 
 const PRESET_IDS = new Set(PRESET_PUZZLES.map(p => p.id));
+const MONTHLY_ID_RE = /^monthly_\d{4}_\d{2}_\d+$/;
+const isSyncedLevelId = id => PRESET_IDS.has(id) || MONTHLY_ID_RE.test(id);
 
 /** State shown in the account box. See src/cloud/sync.js for the meaning of status */
 export const account = {
@@ -41,7 +43,7 @@ const toRecord = entry => (entry?.completed ? clean({ stars: entry.stars, second
 function readGuest() {
   const records = {};
   for (const [id, entry] of Object.entries(Storage.getProgress())) {
-    const record = PRESET_IDS.has(id) ? toRecord(entry) : null;
+    const record = isSyncedLevelId(id) ? toRecord(entry) : null;
     if (record) records[id] = record;
   }
   return { records, settings: cleanSettings(Storage.getOutfit()) };
@@ -77,7 +79,7 @@ export function setOutfit(outfit) {
 
 export function saveLevelProgress(levelId, result) {
   const record = clean({ stars: result.stars, seconds: result.timeSeconds });
-  if (!PRESET_IDS.has(levelId) || !record) {
+  if (!isSyncedLevelId(levelId) || !record) {
     Storage.saveLevelProgress(levelId, result);
   } else if (sync?.uid) {
     sync.submit(levelId, record);
@@ -122,7 +124,8 @@ export async function startProgressSync() {
     askMigrate: () => window.confirm(t('askMigrate')),
     readGuest,
     clearGuest: () => {
-      Storage.clearLevelProgress([...PRESET_IDS]);
+      const syncedLocalIds = Object.keys(Storage.getProgress()).filter(isSyncedLevelId);
+      Storage.clearLevelProgress(syncedLocalIds);
       Storage.saveOutfit(null);
     },
   });

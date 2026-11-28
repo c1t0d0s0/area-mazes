@@ -1,0 +1,75 @@
+name: Generate Monthly Area Mazes
+
+on:
+  schedule:
+    # 1st of every month at 00:00 UTC (09:00 JST)
+    - cron: '0 0 1 * *'
+  workflow_dispatch:
+    inputs:
+      month:
+        description: 'Target month in YYYY-MM format (leave empty for current JST month)'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+jobs:
+  update-monthly:
+    runs-on: ubuntu-latest
+    outputs:
+      changed: ${{ steps.commit.outputs.changed }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci || npm install
+
+      - name: Generate monthly puzzle pack
+        env:
+          TARGET_MONTH: ${{ github.event.inputs.month }}
+        run: |
+          if [ -n "$TARGET_MONTH" ]; then
+            node scripts/generate-monthly.mjs --month="$TARGET_MONTH"
+          else
+            npm run generate:monthly
+          fi
+
+      - name: Verify all preset, monthly, and generated puzzles
+        run: npm run check:puzzles
+
+      - name: Verify production build
+        run: npm run build
+
+      - name: Commit and push updated MonthlyPuzzles.js
+        id: commit
+        run: |
+          if git diff --quiet src/engine/MonthlyPuzzles.js; then
+            echo "No changes to MonthlyPuzzles.js"
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          MONTH=$(node -e "import('./src/engine/MonthlyPuzzles.js').then(m => console.log(m.MONTHLY_PACK_MONTH))")
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/engine/MonthlyPuzzles.js
+          git commit -m "chore: update monthly puzzles for ${MONTH}"
+          git push origin main
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+  deploy:
+    needs: update-monthly
+    if: needs.update-monthly.outputs.changed == 'true'
+    uses: ./.github/workflows/deploy.yml
+    secrets: inherit

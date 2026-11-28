@@ -2,6 +2,7 @@
 // and enforces strict difficulty tier gates (especially ensuring Grandmaster truly requires deep Tier-4 reasoning).
 // Run: npm run check:puzzles
 import { PRESET_PUZZLES } from '../src/engine/PresetPuzzles.js';
+import { MONTHLY_PACK_MONTH, MONTHLY_PUZZLES } from '../src/engine/MonthlyPuzzles.js';
 import { AreaMazeGenerator } from '../src/engine/AreaMazeGenerator.js';
 import { AreaMazeModel } from '../src/engine/AreaMazeModel.js';
 import { AreaMazeSolver, needsReasoning } from '../src/engine/AreaMazeSolver.js';
@@ -202,6 +203,25 @@ for (const level of PRESET_PUZZLES) {
   });
 }
 
+if (!/^\d{4}-(0[1-9]|1[0-2])$/.test(MONTHLY_PACK_MONTH || '')) {
+  problems.push(`MONTHLY_PACK_MONTH "${MONTHLY_PACK_MONTH}" is not YYYY-MM`);
+}
+const monthlyPrefix = `monthly_${String(MONTHLY_PACK_MONTH).replace('-', '_')}_`;
+const monthlySeenIds = new Set();
+for (const level of MONTHLY_PUZZLES) {
+  if (!level.id.startsWith(monthlyPrefix)) {
+    problems.push(`${level.id}: Monthly puzzle id must start with "${monthlyPrefix}"`);
+  }
+  if (monthlySeenIds.has(level.id)) {
+    problems.push(`${level.id}: Duplicate monthly puzzle id`);
+  }
+  monthlySeenIds.add(level.id);
+  check(new AreaMazeModel(structuredClone(level)), level.id, {
+    antiGuessing: true,
+    presetDifficultyGate: true
+  });
+}
+
 let totalGenerated = 0;
 for (const difficulty of ['Easy', 'Medium', 'Hard', 'Expert', 'Grandmaster']) {
   check(AreaMazeGenerator.getFallbackModel(difficulty), `fallback ${difficulty}`);
@@ -218,7 +238,7 @@ if (problems.length > 0) {
   process.exit(1);
 }
 
-console.log(`OK: ${PRESET_PUZZLES.length} preset levels and ${totalGenerated} generated puzzles passed all logic & difficulty gates`);
+console.log(`OK: ${PRESET_PUZZLES.length} preset levels, ${MONTHLY_PUZZLES.length} monthly levels (${MONTHLY_PACK_MONTH}), and ${totalGenerated} generated puzzles passed all logic & difficulty gates`);
 for (const [d, list] of Object.entries(statsByDiff)) {
   const avg = (fn) => (list.reduce((a, b) => a + fn(b), 0) / list.length).toFixed(1);
   const minScore = Math.min(...list.map(x => x.score));
