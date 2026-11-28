@@ -22,7 +22,7 @@ export class HintModal {
   hide() {
     this.container.classList.remove('open');
     window.removeEventListener('keydown', this.boundKeyHandler);
-    if (this.onHighlightSteps) this.onHighlightSteps([]);
+    if (this.onHighlightSteps) this.onHighlightSteps(null);
   }
 
   handleKeyDown(e) {
@@ -35,8 +35,15 @@ export class HintModal {
   notifyHighlight() {
     if (this.steps.length > 0 && this.onHighlightSteps) {
       const step = this.steps[this.currentStepIdx];
-      if (step && step.rectId) {
-        this.onHighlightSteps([step.rectId]);
+      if (step) {
+        this.onHighlightSteps({
+          highlightRectIds: step.highlightRectIds && step.highlightRectIds.length > 0
+            ? step.highlightRectIds
+            : (step.rectId ? [step.rectId] : []),
+          refRectIds: step.refRectIds || [],
+          highlightBox: step.highlightBox || null,
+          auxLine: step.auxLine || null
+        });
       }
     }
   }

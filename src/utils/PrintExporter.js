@@ -105,6 +105,35 @@ export class PrintExporter {
               dominant-baseline: central !important;
               text-anchor: middle !important;
             }
+            .area-label-compact {
+              font-size: 16px !important;
+            }
+            .span-witness {
+              stroke: #6b7280 !important;
+              stroke-width: 1px !important;
+              stroke-dasharray: 3 3 !important;
+            }
+            .span-line, .span-tick {
+              stroke: #111827 !important;
+              stroke-width: 1.6px !important;
+            }
+            .span-bg {
+              fill: #ffffff !important;
+              stroke: #111827 !important;
+              stroke-width: 1.2px !important;
+            }
+            .span-label {
+              font-family: 'Zen Maru Gothic', 'Hiragino Maru Gothic ProN', 'Yu Gothic', sans-serif !important;
+              font-size: 12px !important;
+              font-weight: 700 !important;
+              fill: #111827 !important;
+              dominant-baseline: central !important;
+              text-anchor: middle !important;
+            }
+            .scale-note {
+              font-size: 11px !important;
+              fill: #6b7280 !important;
+            }
             .note-label {
               display: none !important;
             }

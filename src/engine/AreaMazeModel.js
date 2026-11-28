@@ -1,20 +1,25 @@
 /**
  * AreaMazeModel represents an Area Maze puzzle configuration.
  * Grid consists of rects: { id, x, y, w, h, area }
- * Clues are known values: { type: 'area'|'width'|'height'|'span_w'|'span_h', targetId, value }
- * Question target: { type: 'area'|'width'|'height'|'span_w'|'span_h', targetId }
+ *   Coordinates x, y, w, h may be integers or exact dyadic rationals (k/2, k/4, k/8),
+ *   while all given clues, spans, and the final solution are strictly positive integers.
+ * Clues are known values on individual rects: { 'A_area': 24, 'B_w': 6, 'C_h': 4, ... }
+ * Spans are combined length clues spanning 2+ aligned rects:
+ *   { id: 'S1', axis: 'w'|'h', rectIds: ['A', 'B'], side: 'top'|'bottom'|'left'|'right', value: 13 }
+ * Question target: { type: 'area'|'w'|'h', targetId: 'rect_1' }
  */
 
 export class AreaMazeModel {
-  constructor({ id, title, difficulty = 'Medium', rects = [], clues = {}, question = null, solution = null }) {
+  constructor({ id, title, difficulty = 'Medium', rects = [], clues = {}, spans = [], question = null, solution = null }) {
     this.id = id || `maze_${Date.now()}`;
     this.title = title || 'Area Maze Puzzle';
     this.difficulty = difficulty; // Easy, Medium, Hard, Expert, Grandmaster
     this.rects = rects; // Array of { id, x, y, w, h }
     this.clues = clues; // Object map: { 'rect_1_area': 24, 'rect_2_w': 6, ... }
-    this.question = question; // { type: 'area'|'width'|'height', targetId: 'rect_1' }
+    this.spans = Array.isArray(spans) ? spans : []; // Optional span dimension clues
+    this.question = question; // { type: 'area'|'w'|'h', targetId: 'rect_1' }
     this.solution = solution; // Integer answer for question
-    
+
     this.computeDerivedProperties();
   }
 
@@ -43,7 +48,7 @@ export class AreaMazeModel {
   }
 
   toJSON() {
-    return {
+    const out = {
       id: this.id,
       title: this.title,
       difficulty: this.difficulty,
@@ -52,5 +57,9 @@ export class AreaMazeModel {
       question: this.question,
       solution: this.solution
     };
+    if (this.spans && this.spans.length > 0) {
+      out.spans = this.spans;
+    }
+    return out;
   }
 }

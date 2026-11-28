@@ -226,8 +226,14 @@ export class GameView {
     // Setup Modals
     const hintBox = this.container.querySelector('#hint-modal-container');
     this.hintModal = new HintModal(hintBox, {
-      onHighlightSteps: (rectIds) => {
-        this.renderer.setHighlights(rectIds);
+      onHighlightSteps: (overlay) => {
+        if (!overlay) {
+          this.renderer.setHintOverlay({});
+        } else if (Array.isArray(overlay)) {
+          this.renderer.setHighlights(overlay);
+        } else {
+          this.renderer.setHintOverlay(overlay);
+        }
       }
     });
 

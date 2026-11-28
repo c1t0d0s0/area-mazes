@@ -114,6 +114,7 @@ export const translations = {
     focusHere: 'ここに着目',
     placeholderWidth: '+幅',
     placeholderHeight: '+高',
+    diagramNotToScale: '※図は正確ではありません',
 
     // Hint Modal
     hintTitle: 'ヒント',
@@ -169,15 +170,38 @@ export const translations = {
     rectWithWidth: '【幅 {w} cm の長方形】',
     rectWithHeight: '【高さ {h} cm の長方形】',
     rectHighlighted: '【ハイライト中の長方形】',
+    boxComposite: '【{count}つの長方形を合わせた大きい長方形】',
+    boxCompositeWithArea: '【{count}つの長方形を合わせた長方形（計 {area} cm²）】',
+    boxCut: '【補助線で分けた{parent}の一部】',
+    boxCutWithArea: '【補助線で分けた{parent}の一部（{area} cm²）】',
+    boxNotch: '【欠けた角に補った補助長方形】',
+    boxNotchWithArea: '【欠けた角に補った補助長方形（{area} cm²）】',
+    boxVirtual: '【補助線でできる仮想の長方形】',
+    boxVirtualWithArea: '【補助線でできる仮想の長方形（{area} cm²）】',
 
     ruleAreaCalc: '面積の計算',
     ruleWidthCalc: '幅の計算',
     ruleHeightCalc: '高さの計算',
     ruleSameHeight: '高さを揃える',
     ruleSameWidth: '幅を揃える',
-    ruleSpanWidth: '全体の幅の引き算',
-    ruleSpanHeight: '全体の高さの引き算',
+    ruleSpanWidth: '長さの加減算（横）',
+    ruleSpanHeight: '長さの加減算（縦）',
     ruleAreaRatio: '面積比の計算',
+    ruleCompositeMerge: '長方形の合体',
+    ruleCompositeHeight: '合体長方形の高さ',
+    ruleCompositeWidth: '合体長方形の幅',
+    ruleCompositeArea: '合体長方形の面積',
+    ruleCompositeSub: '全体からの引き算',
+    ruleCrossRatio: '2×2 面積比（たすき掛け）',
+    ruleCompositeCrossRatio: '複合 2×2 面積比',
+    ruleCompositeRatio: '合体長方形の面積比',
+    ruleAuxMerge: '補助長方形の合体',
+    ruleAuxCut: '補助線による分割',
+    ruleAuxDim: '補助長方形からの辺計算',
+    ruleAuxArea: '補助長方形の面積',
+    ruleAuxRatio: '補助長方形の面積比',
+    ruleOverhangDiff: '重ね合わせ・飛び出しの差',
+    ruleOverhangArea: '飛び出し面積の加減',
 
     expAreaCalc: '光っている{desc} の 幅 ({w} cm) × 高さ ({h} cm) から、面積 = {area} cm²',
     expWidthCalc: '光っている{desc} の 面積 ({area} cm²) ÷ 高さ ({h} cm) から、幅 = {w} cm',
@@ -190,6 +214,17 @@ export const translations = {
     expChainHeight: 'つながった線をたどると、上下の線の間は {expr} なので、光っている{desc} の高さ = {h} cm',
     expAreaRatioW: '同高の{desc1} との面積比 ({a1}:{a2}) から、光っている{desc2} の幅 = {w} cm',
     expAreaRatioH: '同幅の{desc1} との面積比 ({a1}:{a2}) から、光っている{desc2} の高さ = {h} cm',
+    expCompositeMerge: 'となり合う長方形を1つに合体すると、合わせた面積は {a1} + {a2} = {sum} cm²',
+    expCompositeHeight: '{desc} の 面積 ({area} cm²) ÷ 幅 ({w} cm) から、高さ = {h} cm',
+    expCompositeWidth: '{desc} の 面積 ({area} cm²) ÷ 高さ ({h} cm) から、幅 = {w} cm',
+    expCompositeArea: '{desc} の 幅 ({w} cm) × 高さ ({h} cm) から、全体の面積 = {area} cm²',
+    expCompositeSub: '全体の面積 ({total} cm²) から既知の部分 ({part} cm²) を引いて、{desc} の面積 = {rem} cm²',
+    expCrossRatio: '縦横が揃った4つの領域の面積比 ({a1}:{a2} = {a3}:?) から、{desc} の面積 = {area} cm²',
+    expAuxCut: '赤い点線の補助線で分割し、全体 ({total} cm²) から片側 ({part} cm²) を引くと、{desc} の面積 = {rem} cm²',
+    expOverhangW: '同じ幅の2領域（{a1} cm² と {a2} cm²）を重ねると、飛び出しの高さ {delta} cm に面積差 {a2} − {a1} cm² が対応するため、共通の幅 = {val} cm',
+    expOverhangH: '同じ高さの2領域（{a1} cm² と {a2} cm²）を重ねると、飛び出しの幅 {delta} cm に面積差 {a2} − {a1} cm² が対応するため、共通の高さ = {val} cm',
+    expOverhangAdd: '{desc1}（{a1} cm²）に、辺 {side} cm × 飛び出し {delta} cm 分を足して、{desc2} の面積 = {area} cm²',
+    expOverhangSub: '{desc1}（{a1} cm²）から、辺 {side} cm × 飛び出し {delta} cm 分を引いて、{desc2} の面積 = {area} cm²',
   },
   en: {
     // App Meta
@@ -300,6 +335,7 @@ export const translations = {
     focusHere: 'Focus Here',
     placeholderWidth: '+W',
     placeholderHeight: '+H',
+    diagramNotToScale: '* Diagram not drawn to scale',
 
     // Hint Modal
     hintTitle: 'Hint',
@@ -355,15 +391,38 @@ export const translations = {
     rectWithWidth: '[Rectangle with Width {w} cm]',
     rectWithHeight: '[Rectangle with Height {h} cm]',
     rectHighlighted: '[Highlighted Rectangle]',
+    boxComposite: '[Combined Block of {count} Rectangles]',
+    boxCompositeWithArea: '[Combined Block of {count} Rectangles ({area} cm²)]',
+    boxCut: '[Split Part of {parent}]',
+    boxCutWithArea: '[Split Part of {parent} ({area} cm²)]',
+    boxNotch: '[Auxiliary Corner Rectangle]',
+    boxNotchWithArea: '[Auxiliary Corner Rectangle ({area} cm²)]',
+    boxVirtual: '[Auxiliary Rectangle]',
+    boxVirtualWithArea: '[Auxiliary Rectangle ({area} cm²)]',
 
     ruleAreaCalc: 'Area Calculation',
     ruleWidthCalc: 'Width Calculation',
     ruleHeightCalc: 'Height Calculation',
     ruleSameHeight: 'Same Height Alignment',
     ruleSameWidth: 'Same Width Alignment',
-    ruleSpanWidth: 'Total Width Subtraction',
-    ruleSpanHeight: 'Total Height Subtraction',
+    ruleSpanWidth: 'Length Sum / Difference (H)',
+    ruleSpanHeight: 'Length Sum / Difference (V)',
     ruleAreaRatio: 'Area Ratio Calculation',
+    ruleCompositeMerge: 'Combine Rectangles',
+    ruleCompositeHeight: 'Combined Block Height',
+    ruleCompositeWidth: 'Combined Block Width',
+    ruleCompositeArea: 'Combined Block Area',
+    ruleCompositeSub: 'Subtract from Whole',
+    ruleCrossRatio: '2×2 Cross-Area Ratio',
+    ruleCompositeCrossRatio: 'Composite 2×2 Area Ratio',
+    ruleCompositeRatio: 'Composite Area Ratio',
+    ruleAuxMerge: 'Auxiliary Merge',
+    ruleAuxCut: 'Auxiliary Line Split',
+    ruleAuxDim: 'Auxiliary Side Calculation',
+    ruleAuxArea: 'Auxiliary Rectangle Area',
+    ruleAuxRatio: 'Auxiliary Area Ratio',
+    ruleOverhangDiff: 'Overlay Overhang Difference',
+    ruleOverhangArea: 'Overhang Area Offset',
 
     expAreaCalc: 'From Width ({w} cm) × Height ({h} cm) of highlighted {desc}, Area = {area} cm²',
     expWidthCalc: 'From Area ({area} cm²) ÷ Height ({h} cm) of highlighted {desc}, Width = {w} cm',
@@ -376,6 +435,17 @@ export const translations = {
     expChainHeight: 'Along the connected lines, the gap between its top and bottom lines is {expr}, so the height of highlighted {desc} = {h} cm',
     expAreaRatioW: 'From the area ratio ({a1}:{a2}) with same-height {desc1}, width of highlighted {desc2} = {w} cm',
     expAreaRatioH: 'From the area ratio ({a1}:{a2}) with same-width {desc1}, height of highlighted {desc2} = {h} cm',
+    expCompositeMerge: 'Combining adjacent rectangles into one block gives total area {a1} + {a2} = {sum} cm²',
+    expCompositeHeight: 'From Area ({area} cm²) ÷ Width ({w} cm) of {desc}, Height = {h} cm',
+    expCompositeWidth: 'From Area ({area} cm²) ÷ Height ({h} cm) of {desc}, Width = {w} cm',
+    expCompositeArea: 'From Width ({w} cm) × Height ({h} cm) of {desc}, Total Area = {area} cm²',
+    expCompositeSub: 'Subtracting known part ({part} cm²) from total ({total} cm²) gives Area of {desc} = {rem} cm²',
+    expCrossRatio: 'From the aligned 2×2 area ratio ({a1}:{a2} = {a3}:?), Area of {desc} = {area} cm²',
+    expAuxCut: 'Splitting along the red dashed auxiliary line and subtracting ({part} cm²) from ({total} cm²) gives Area of {desc} = {rem} cm²',
+    expOverhangW: 'Overlaying two equal-width regions ({a1} cm² and {a2} cm²), the overhang height {delta} cm holds area {a2} − {a1} cm², so shared Width = {val} cm',
+    expOverhangH: 'Overlaying two equal-height regions ({a1} cm² and {a2} cm²), the overhang width {delta} cm holds area {a2} − {a1} cm², so shared Height = {val} cm',
+    expOverhangAdd: 'Adding side ({side} cm) × overhang ({delta} cm) to {desc1} ({a1} cm²) gives Area of {desc2} = {area} cm²',
+    expOverhangSub: 'Subtracting side ({side} cm) × overhang ({delta} cm) from {desc1} ({a1} cm²) gives Area of {desc2} = {area} cm²',
   }
 };
 
@@ -470,13 +540,31 @@ export function translateTitle(title, lang = null) {
   t = t.replace(/^入門 (\d+): 基本トレーニング$/, 'Intro $1: Basic Training');
   t = t.replace(/^入門 (\d+): 上下の連鎖$/, 'Intro $1: Vertical Chain');
   t = t.replace(/^初級 (\d+): ステップアップ$/, 'Beginner $1: Stepping Up');
+  t = t.replace(/^初級 (\d+): 面積比の入門$/, 'Beginner $1: Intro to Ratios');
   t = t.replace(/^中級 (\d+): 思考力の壁$/, 'Intermediate $1: Logic Barrier');
+  t = t.replace(/^中級 (\d+): 合体長方形の扉$/, 'Intermediate $1: Composite Gate');
+  t = t.replace(/^中級 (\d+): 風車スパイラル$/, 'Intermediate $1: Pinwheel Spiral');
+  t = t.replace(/^中級 (\d+): 面積比の交差点$/, 'Intermediate $1: Ratio Crossroads');
+  t = t.replace(/^中級 (\d+): 煉瓦の段差壁$/, 'Intermediate $1: Stepped Brickwork');
   t = t.replace(/^上級 (\d+): 幾何学の要塞$/, 'Advanced $1: Geometric Fortress');
+  t = t.replace(/^上級 (\d+): 二段交差の要塞$/, 'Advanced $1: Double-Cross Citadel');
+  t = t.replace(/^上級 (\d+): ずらし煉瓦の迷廊$/, 'Advanced $1: Offset Brick Corridor');
+  t = t.replace(/^上級 (\d+): 四重風車の要塞$/, 'Advanced $1: Quad-Pinwheel Fortress');
+  t = t.replace(/^上級 (\d+): 非整数比の回廊$/, 'Advanced $1: Hidden Ratio Gallery');
   t = t.replace(/^上級 (\d+):\s*風車スパイラル \[第(\d+)型\]$/, 'Advanced $1: Pinwheel Spiral [Type $2]');
   t = t.replace(/^上級 (\d+):\s*煉瓦連鎖の壁 \[第(\d+)型\]$/, 'Advanced $1: Interlocking Brickwork [Type $2]');
   t = t.replace(/^上級 (\d+):\s*三連交差の要塞 \[第(\d+)型\]$/, 'Advanced $1: Triple-Column Fortress [Type $2]');
   t = t.replace(/^上級 (\d+):\s*幾何学コア回廊 \[第(\d+)型\]$/, 'Advanced $1: Geometric Core [Type $2]');
-  t = t.replace(/^達人 (\d+):\s*段差連鎖の迷宮 \[第(\d+)型\]$/, 'Master $1: Stepped Labyrinth [Type $2]');
+  t = t.replace(/^達人 (\d+):\s*中空回廊の迷宮(?:\s*\[第(\d+)型\])?$/, (_, n, m) => m ? `Master ${n}: Hollow Courtyard Labyrinth [Type ${m}]` : `Master ${n}: Hollow Courtyard Labyrinth`);
+  t = t.replace(/^達人 (\d+):\s*段差連鎖の迷宮(?:\s*\[第(\d+)型\])?$/, (_, n, m) => m ? `Master ${n}: Stepped Labyrinth [Type ${m}]` : `Master ${n}: Stepped Labyrinth`);
+  t = t.replace(/^達人 (\d+):\s*双塔の架け橋(?:\s*\[第(\d+)型\])?$/, (_, n, m) => m ? `Master ${n}: Twin-Tower Bridge [Type ${m}]` : `Master ${n}: Twin-Tower Bridge`);
+  t = t.replace(/^達人 (\d+):\s*風車欠けの要塞(?:\s*\[第(\d+)型\])?$/, (_, n, m) => m ? `Master ${n}: Notched Pinwheel Citadel [Type ${m}]` : `Master ${n}: Notched Pinwheel Citadel`);
+  t = t.replace(/^達人 (\d+):\s*二重L字の交差回廊(?:\s*\[第(\d+)型\])?$/, (_, n, m) => m ? `Master ${n}: Double-L Cross Corridor [Type ${m}]` : `Master ${n}: Double-L Cross Corridor`);
+  t = t.replace(/^達人 (\d+):\s*ズレ十字の迷宮(?:\s*\[第(\d+)型\])?$/, (_, n, m) => m ? `Master ${n}: Offset Cross Labyrinth [Type ${m}]` : `Master ${n}: Offset Cross Labyrinth`);
+  t = t.replace(/^達人 (\d+):\s*階段カスケード極(?:\s*\[第(\d+)型\])?$/, (_, n, m) => m ? `Master ${n}: Grand Staircase Cascade [Type ${m}]` : `Master ${n}: Grand Staircase Cascade`);
+  t = t.replace(/^達人 (\d+):\s*コの字回廊の要塞(?:\s*\[第(\d+)型\])?$/, (_, n, m) => m ? `Master ${n}: C-Arch Fortress [Type ${m}]` : `Master ${n}: C-Arch Fortress`);
+  t = t.replace(/^達人 (\d+):\s*王冠の迷宮(?:\s*\[第(\d+)型\])?$/, (_, n, m) => m ? `Master ${n}: Crown Labyrinth [Type ${m}]` : `Master ${n}: Crown Labyrinth`);
+  t = t.replace(/^達人 (\d+):\s*幾何学極致の迷宮(?:\s*\[第(\d+)型\])?$/, (_, n, m) => m ? `Master ${n}: Apex Geometry Labyrinth [Type ${m}]` : `Master ${n}: Apex Geometry Labyrinth`);
   t = t.replace(/^達人 (\d+):\s*L字の要塞 \[第(\d+)型\]$/, 'Master $1: L-Shaped Citadel [Type $2]');
   t = t.replace(/^達人 (\d+):\s*凹型ツインタワー \[第(\d+)型\]$/, 'Master $1: Concave Twin Towers [Type $2]');
   t = t.replace(/^達人 (\d+):\s*階段カスケード \[第(\d+)型\]$/, 'Master $1: Staircase Cascade [Type $2]');

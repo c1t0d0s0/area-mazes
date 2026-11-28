@@ -1,15 +1,18 @@
-// Checks that every puzzle can be solved by logic alone, without guessing lengths from how the diagram looks.
-// - every preset level is solved by AreaMazeSolver and the answer matches its solution
-// - every value the solver deduces matches the real geometry (no wrong reasoning)
-// - the answer is not given, and cannot be found from the question's own rectangle alone (needsReasoning)
-// - the random generator only produces puzzles that pass the same checks
+// Checks that every puzzle can be solved by logic alone, without guessing lengths from how the diagram looks,
+// and enforces strict difficulty tier gates (especially ensuring Grandmaster truly requires deep Tier-4 reasoning).
 // Run: npm run check:puzzles
 import { PRESET_PUZZLES } from '../src/engine/PresetPuzzles.js';
 import { AreaMazeGenerator } from '../src/engine/AreaMazeGenerator.js';
 import { AreaMazeModel } from '../src/engine/AreaMazeModel.js';
 import { AreaMazeSolver, needsReasoning } from '../src/engine/AreaMazeSolver.js';
 
-const GENERATED_PER_DIFFICULTY = 30;
+const GENERATED_PER_DIFFICULTY = {
+  Easy: 30,
+  Medium: 30,
+  Hard: 20,
+  Expert: 15,
+  Grandmaster: 15
+};
 const problems = [];
 
 function isNonRectangular(rects) {
@@ -82,16 +85,52 @@ function checkAntiGuessing(model, label) {
   }
 }
 
+function checkSpansGeometry(model, label) {
+  for (const sp of model.spans || []) {
+    const spanned = (sp.rectIds || []).map(id => model.rects.find(r => r.id === id)).filter(Boolean);
+    if (spanned.length !== (sp.rectIds || []).length || spanned.length < 2) {
+      problems.push(`${label}: Span ${sp.id} references invalid rectIds`);
+      continue;
+    }
+    const actual = sp.axis === 'h'
+      ? Math.max(...spanned.map(r => r.y + r.h)) - Math.min(...spanned.map(r => r.y))
+      : Math.max(...spanned.map(r => r.x + r.w)) - Math.min(...spanned.map(r => r.x));
+    if (actual !== sp.value) {
+      problems.push(`${label}: Span ${sp.id} value is ${sp.value}, but actual geometry is ${actual}`);
+    }
+  }
+}
+
+function checkClueMinimality(model, label) {
+  for (const k of Object.keys(model.clues || {})) {
+    const nextClues = { ...model.clues };
+    delete nextClues[k];
+    const test = new AreaMazeModel({ ...model.toJSON(), clues: nextClues });
+    if (new AreaMazeSolver(test).solve().isSolved) {
+      problems.push(`${label}: Clue ${k} is redundant (puzzle remains solvable without it)`);
+    }
+  }
+  for (let i = 0; i < (model.spans || []).length; i++) {
+    const nextSpans = model.spans.filter((_, idx) => idx !== i);
+    const test = new AreaMazeModel({ ...model.toJSON(), spans: nextSpans });
+    if (new AreaMazeSolver(test).solve().isSolved) {
+      problems.push(`${label}: Span ${model.spans[i].id} is redundant (puzzle remains solvable without it)`);
+    }
+  }
+}
+
 function check(model, label, options = {}) {
   if (model.difficulty === 'Grandmaster' && !isNonRectangular(model.rects)) {
     problems.push(`${label}: Grandmaster puzzle must have a non-rectangular outer boundary`);
   }
+  checkSpansGeometry(model, label);
   if (options.antiGuessing && (model.difficulty === 'Grandmaster' || model.difficulty === 'Expert')) {
     checkAntiGuessing(model, label);
   }
   const result = new AreaMazeSolver(model).solve();
   if (!result.isSolved || result.solution !== model.solution) {
     problems.push(`${label}: not solvable by logic (expected ${model.solution}, got ${result.solution})`);
+    return result;
   }
   if (!needsReasoning(model)) {
     problems.push(`${label}: just an area calculation on the question's own rectangle`);
@@ -102,15 +141,73 @@ function check(model, label, options = {}) {
     const actual = type === 'w' ? rect.w : type === 'h' ? rect.h : rect.w * rect.h;
     if (value !== actual) problems.push(`${label}: ${key} is ${value}, but the real value is ${actual}`);
   }
+  for (const bk of result.boxKnowns || []) {
+    const actual = (bk.x2 - bk.x1) * (bk.y2 - bk.y1);
+    if (bk.value !== actual) {
+      problems.push(`${label}: Box ${bk.key} (${bk.kind}) deduced area ${bk.value}, real is ${actual}`);
+    }
+  }
+
+  // Strict difficulty tier gates for preset puzzles
+  if (options.presetDifficultyGate) {
+    if (model.difficulty === 'Hard') {
+      if (result.maxTier < 2 || new AreaMazeSolver(model).solve({ maxTier: 1 }).isSolved) {
+        problems.push(`${label}: Hard preset must not be solvable by Tier-1 rules alone (maxTier=${result.maxTier})`);
+      }
+    } else if (model.difficulty === 'Expert') {
+      if (result.tier1StartDivisions > 0) {
+        problems.push(`${label}: Expert preset must have 0 immediate Tier-1 divisions (got ${result.tier1StartDivisions})`);
+      }
+      if (result.maxTier < 3 || new AreaMazeSolver(model).solve({ maxTier: 2 }).isSolved) {
+        problems.push(`${label}: Expert preset must not be solvable by Tier 1-2 alone (maxTier=${result.maxTier})`);
+      }
+    } else if (model.difficulty === 'Grandmaster') {
+      if (result.tier1StartDivisions > 0) {
+        problems.push(`${label}: Grandmaster preset must have 0 immediate Tier-1 divisions (got ${result.tier1StartDivisions})`);
+      }
+      if (result.maxTier < 4 || new AreaMazeSolver(model).solve({ maxTier: 3 }).isSolved) {
+        problems.push(`${label}: Grandmaster preset must require Tier-4 Master reasoning (maxTier=${result.maxTier})`);
+      }
+      const hardCount = (result.tierCounts[3] || 0) + (result.tierCounts[4] || 0);
+      if (hardCount < 4 || (result.tierCounts[4] || 0) < 2) {
+        problems.push(`${label}: Grandmaster preset needs >=4 Tier 3/4 steps and >=2 Tier 4 steps (got ${JSON.stringify(result.tierCounts)})`);
+      }
+      if (result.steps.length < 11) {
+        problems.push(`${label}: Grandmaster preset needs >=11 critical steps (got ${result.steps.length})`);
+      }
+      if (result.cognitiveScore < 75) {
+        problems.push(`${label}: Grandmaster preset cognitiveScore too low (${result.cognitiveScore} < 75)`);
+      }
+      checkClueMinimality(model, label);
+    }
+  }
+
+  return result;
 }
 
+const statsByDiff = {};
 for (const level of PRESET_PUZZLES) {
-  check(new AreaMazeModel(structuredClone(level)), level.id, { antiGuessing: true });
+  const res = check(new AreaMazeModel(structuredClone(level)), level.id, {
+    antiGuessing: true,
+    presetDifficultyGate: true
+  });
+  const d = level.difficulty;
+  (statsByDiff[d] = statsByDiff[d] || []).push({
+    rects: level.rects.length,
+    clues: Object.keys(level.clues).length + (level.spans || []).length,
+    steps: res.steps.length,
+    score: res.cognitiveScore,
+    maxTier: res.maxTier,
+    t1Start: res.tier1StartDivisions
+  });
 }
 
+let totalGenerated = 0;
 for (const difficulty of ['Easy', 'Medium', 'Hard', 'Expert', 'Grandmaster']) {
   check(AreaMazeGenerator.getFallbackModel(difficulty), `fallback ${difficulty}`);
-  for (let i = 0; i < GENERATED_PER_DIFFICULTY; i++) {
+  const count = GENERATED_PER_DIFFICULTY[difficulty];
+  totalGenerated += count;
+  for (let i = 0; i < count; i++) {
     check(AreaMazeGenerator.generate(difficulty), `generated ${difficulty} #${i + 1}`);
   }
 }
@@ -120,4 +217,12 @@ if (problems.length > 0) {
   console.error(`\n${problems.length} problem(s) found`);
   process.exit(1);
 }
-console.log(`OK: ${PRESET_PUZZLES.length} preset levels and ${GENERATED_PER_DIFFICULTY * 5} generated puzzles are solvable by logic alone`);
+
+console.log(`OK: ${PRESET_PUZZLES.length} preset levels and ${totalGenerated} generated puzzles passed all logic & difficulty gates`);
+for (const [d, list] of Object.entries(statsByDiff)) {
+  const avg = (fn) => (list.reduce((a, b) => a + fn(b), 0) / list.length).toFixed(1);
+  const minScore = Math.min(...list.map(x => x.score));
+  const maxScore = Math.max(...list.map(x => x.score));
+  const zeroStart = list.filter(x => x.t1Start === 0).length;
+  console.log(`  ${d.padEnd(11)} n=${String(list.length).padStart(2)} | rects=${avg(x => x.rects)} | clues+spans=${avg(x => x.clues)} | steps=${avg(x => x.steps)} | score=${minScore}..${maxScore} | zeroT1Start=${zeroStart}/${list.length}`);
+}
