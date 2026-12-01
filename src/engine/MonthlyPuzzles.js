@@ -1,96 +1,12 @@
 // Auto-generated monthly puzzle pack. Regenerate with: npm run generate:monthly
 import { AreaMazeModel } from './AreaMazeModel.js';
 
-export const MONTHLY_PACK_MONTH = "2026-11";
+export const MONTHLY_PACK_MONTH = "2026-12";
 
 export const MONTHLY_PUZZLES = [
   {
-    "id": "monthly_2026_11_1",
+    "id": "monthly_2026_12_1",
     "title": "今月の入門 1: 基本トレーニング",
-    "difficulty": "Easy",
-    "rects": [
-      {
-        "id": "A",
-        "x": 0,
-        "y": 0,
-        "w": 5,
-        "h": 4,
-        "area": 20
-      },
-      {
-        "id": "B",
-        "x": 5,
-        "y": 0,
-        "w": 6,
-        "h": 4,
-        "area": 24
-      },
-      {
-        "id": "C",
-        "x": 0,
-        "y": 4,
-        "w": 11,
-        "h": 4,
-        "area": 44
-      }
-    ],
-    "clues": {
-      "A_area": 20,
-      "B_area": 24,
-      "B_h": 4,
-      "C_h": 4
-    },
-    "question": {
-      "targetId": "C",
-      "type": "area"
-    },
-    "solution": 44
-  },
-  {
-    "id": "monthly_2026_11_2",
-    "title": "今月の入門 2: 基本トレーニング",
-    "difficulty": "Easy",
-    "rects": [
-      {
-        "id": "A",
-        "x": 0,
-        "y": 0,
-        "w": 5,
-        "h": 4,
-        "area": 20
-      },
-      {
-        "id": "B",
-        "x": 5,
-        "y": 0,
-        "w": 7,
-        "h": 4,
-        "area": 28
-      },
-      {
-        "id": "C",
-        "x": 0,
-        "y": 4,
-        "w": 12,
-        "h": 4,
-        "area": 48
-      }
-    ],
-    "clues": {
-      "A_area": 20,
-      "A_w": 5,
-      "C_area": 48,
-      "C_h": 4
-    },
-    "question": {
-      "targetId": "B",
-      "type": "area"
-    },
-    "solution": 28
-  },
-  {
-    "id": "monthly_2026_11_3",
-    "title": "今月の入門 3: 基本トレーニング",
     "difficulty": "Easy",
     "rects": [
       {
@@ -105,86 +21,77 @@ export const MONTHLY_PUZZLES = [
         "id": "B",
         "x": 3,
         "y": 0,
-        "w": 6,
+        "w": 5,
         "h": 5,
-        "area": 30
+        "area": 25
       },
       {
         "id": "C",
         "x": 0,
         "y": 5,
-        "w": 9,
-        "h": 4,
-        "area": 36
-      }
-    ],
-    "clues": {
-      "A_area": 15,
-      "B_area": 30,
-      "B_h": 5,
-      "C_h": 4
-    },
-    "question": {
-      "targetId": "C",
-      "type": "area"
-    },
-    "solution": 36
-  },
-  {
-    "id": "monthly_2026_11_4",
-    "title": "今月の初級 1: 面積比の入門",
-    "difficulty": "Medium",
-    "rects": [
-      {
-        "id": "A",
-        "x": 0,
-        "y": 0,
-        "w": 3,
-        "h": 3,
-        "area": 9
-      },
-      {
-        "id": "B",
-        "x": 3,
-        "y": 0,
-        "w": 5,
-        "h": 7,
-        "area": 35
-      },
-      {
-        "id": "C",
-        "x": 0,
-        "y": 3,
-        "w": 3,
-        "h": 4,
-        "area": 12
-      },
-      {
-        "id": "D",
-        "x": 0,
-        "y": 7,
         "w": 8,
         "h": 5,
         "area": 40
       }
     ],
     "clues": {
-      "A_area": 9,
-      "C_area": 12,
-      "C_w": 3,
-      "D_area": 40,
-      "D_h": 5
+      "A_area": 15,
+      "B_area": 25,
+      "B_h": 5,
+      "C_h": 5
     },
     "question": {
-      "targetId": "B",
+      "targetId": "C",
       "type": "area"
     },
-    "solution": 35
+    "solution": 40
   },
   {
-    "id": "monthly_2026_11_5",
-    "title": "今月の初級 2: ステップアップ",
-    "difficulty": "Medium",
+    "id": "monthly_2026_12_2",
+    "title": "今月の入門 2: 基本トレーニング",
+    "difficulty": "Easy",
+    "rects": [
+      {
+        "id": "A",
+        "x": 0,
+        "y": 0,
+        "w": 3,
+        "h": 4,
+        "area": 12
+      },
+      {
+        "id": "B",
+        "x": 3,
+        "y": 0,
+        "w": 5,
+        "h": 4,
+        "area": 20
+      },
+      {
+        "id": "C",
+        "x": 0,
+        "y": 4,
+        "w": 8,
+        "h": 4,
+        "area": 32
+      }
+    ],
+    "clues": {
+      "A_area": 12,
+      "A_w": 3,
+      "B_area": 20,
+      "C_area": 32
+    },
+    "question": {
+      "targetId": "C",
+      "type": "h"
+    },
+    "solution": 4
+  },
+  {
+    "id": "monthly_2026_12_3",
+    "title": "今月の入門 3: 基本トレーニング",
+    "difficulty": "Easy",
     "rects": [
       {
         "id": "A",
@@ -206,33 +113,127 @@ export const MONTHLY_PUZZLES = [
         "id": "C",
         "x": 0,
         "y": 5,
-        "w": 4,
-        "h": 6,
-        "area": 24
-      },
-      {
-        "id": "D",
-        "x": 4,
-        "y": 5,
-        "w": 7,
-        "h": 6,
-        "area": 42
+        "w": 11,
+        "h": 4,
+        "area": 44
       }
     ],
     "clues": {
       "A_area": 20,
-      "A_h": 5,
-      "B_area": 35,
-      "D_area": 42
+      "A_w": 4,
+      "C_area": 44,
+      "C_h": 4
+    },
+    "question": {
+      "targetId": "B",
+      "type": "area"
+    },
+    "solution": 35
+  },
+  {
+    "id": "monthly_2026_12_4",
+    "title": "今月の初級 1: 面積比の入門",
+    "difficulty": "Medium",
+    "rects": [
+      {
+        "id": "A",
+        "x": 0,
+        "y": 0,
+        "w": 5,
+        "h": 5,
+        "area": 25
+      },
+      {
+        "id": "B",
+        "x": 5,
+        "y": 0,
+        "w": 7,
+        "h": 9,
+        "area": 63
+      },
+      {
+        "id": "C",
+        "x": 0,
+        "y": 5,
+        "w": 5,
+        "h": 4,
+        "area": 20
+      },
+      {
+        "id": "D",
+        "x": 0,
+        "y": 9,
+        "w": 12,
+        "h": 4,
+        "area": 48
+      }
+    ],
+    "clues": {
+      "B_area": 63,
+      "C_area": 20,
+      "C_h": 4,
+      "D_area": 48,
+      "D_h": 4
+    },
+    "question": {
+      "targetId": "A",
+      "type": "h"
+    },
+    "solution": 5
+  },
+  {
+    "id": "monthly_2026_12_5",
+    "title": "今月の初級 2: 面積比の入門",
+    "difficulty": "Medium",
+    "rects": [
+      {
+        "id": "A",
+        "x": 0,
+        "y": 0,
+        "w": 5,
+        "h": 5,
+        "area": 25
+      },
+      {
+        "id": "B",
+        "x": 5,
+        "y": 0,
+        "w": 4,
+        "h": 11,
+        "area": 44
+      },
+      {
+        "id": "C",
+        "x": 0,
+        "y": 5,
+        "w": 5,
+        "h": 6,
+        "area": 30
+      },
+      {
+        "id": "D",
+        "x": 0,
+        "y": 11,
+        "w": 9,
+        "h": 5,
+        "area": 45
+      }
+    ],
+    "clues": {
+      "A_area": 25,
+      "A_w": 5,
+      "B_area": 44,
+      "D_area": 45,
+      "D_h": 5
     },
     "question": {
       "targetId": "C",
       "type": "area"
     },
-    "solution": 24
+    "solution": 30
   },
   {
-    "id": "monthly_2026_11_6",
+    "id": "monthly_2026_12_6",
     "title": "今月の初級 3: ステップアップ",
     "difficulty": "Medium",
     "rects": [
@@ -241,48 +242,48 @@ export const MONTHLY_PUZZLES = [
         "x": 0,
         "y": 0,
         "w": 3,
-        "h": 4,
-        "area": 12
+        "h": 5,
+        "area": 15
       },
       {
         "id": "B",
         "x": 3,
         "y": 0,
-        "w": 6,
-        "h": 4,
-        "area": 24
+        "w": 4,
+        "h": 5,
+        "area": 20
       },
       {
         "id": "C",
         "x": 0,
-        "y": 4,
+        "y": 5,
         "w": 3,
-        "h": 7,
-        "area": 21
+        "h": 4,
+        "area": 12
       },
       {
         "id": "D",
         "x": 3,
-        "y": 4,
-        "w": 6,
-        "h": 7,
-        "area": 42
+        "y": 5,
+        "w": 4,
+        "h": 4,
+        "area": 16
       }
     ],
     "clues": {
-      "B_area": 24,
-      "B_w": 6,
-      "C_area": 21,
-      "D_area": 42
+      "A_area": 15,
+      "B_area": 20,
+      "D_area": 16,
+      "D_h": 4
     },
     "question": {
-      "targetId": "A",
+      "targetId": "C",
       "type": "area"
     },
     "solution": 12
   },
   {
-    "id": "monthly_2026_11_7",
+    "id": "monthly_2026_12_7",
     "title": "今月の中級 1: 煉瓦の段差壁",
     "difficulty": "Hard",
     "rects": [
@@ -290,70 +291,69 @@ export const MONTHLY_PUZZLES = [
         "id": "A",
         "x": 0,
         "y": 0,
-        "w": 5.5,
-        "h": 4,
-        "area": 22
-      },
-      {
-        "id": "B",
-        "x": 5.5,
-        "y": 0,
         "w": 6.5,
         "h": 4,
         "area": 26
       },
       {
-        "id": "C",
-        "x": 12,
+        "id": "B",
+        "x": 6.5,
         "y": 0,
-        "w": 5,
+        "w": 2.5,
+        "h": 4,
+        "area": 10
+      },
+      {
+        "id": "C",
+        "x": 9,
+        "y": 0,
+        "w": 6,
         "h": 12,
-        "area": 60
+        "area": 72
       },
       {
         "id": "D",
         "x": 0,
         "y": 4,
-        "w": 12,
+        "w": 9,
         "h": 8,
-        "area": 96
+        "area": 72
       },
       {
         "id": "E",
         "x": 0,
         "y": 12,
-        "w": 5.5,
-        "h": 6,
-        "area": 33
+        "w": 6.5,
+        "h": 4,
+        "area": 26
       },
       {
         "id": "F",
-        "x": 5.5,
+        "x": 6.5,
         "y": 12,
-        "w": 6.5,
-        "h": 6,
-        "area": 39
+        "w": 2.5,
+        "h": 4,
+        "area": 10
       },
       {
         "id": "G",
-        "x": 12,
+        "x": 9,
         "y": 12,
-        "w": 5,
-        "h": 6,
-        "area": 30
+        "w": 6,
+        "h": 4,
+        "area": 24
       }
     ],
     "clues": {
-      "B_area": 26,
-      "D_area": 96,
-      "E_area": 33,
-      "F_area": 39
+      "C_area": 72,
+      "E_area": 26,
+      "G_area": 24
     },
     "question": {
-      "targetId": "A",
+      "targetId": "F",
       "type": "area"
     },
-    "solution": 22,
+    "solution": 10,
     "spans": [
       {
         "id": "S1",
@@ -363,7 +363,7 @@ export const MONTHLY_PUZZLES = [
           "B"
         ],
         "side": "top",
-        "value": 12
+        "value": 9
       },
       {
         "id": "S2",
@@ -374,12 +374,12 @@ export const MONTHLY_PUZZLES = [
           "E"
         ],
         "side": "left",
-        "value": 18
+        "value": 16
       }
     ]
   },
   {
-    "id": "monthly_2026_11_8",
+    "id": "monthly_2026_12_8",
     "title": "今月の中級 2: 合体長方形の扉",
     "difficulty": "Hard",
     "rects": [
@@ -387,71 +387,71 @@ export const MONTHLY_PUZZLES = [
         "id": "A",
         "x": 0,
         "y": 0,
-        "w": 12,
-        "h": 3.5,
-        "area": 42
+        "w": 4,
+        "h": 5.5,
+        "area": 22
       },
       {
         "id": "B",
-        "x": 12,
+        "x": 4,
         "y": 0,
-        "w": 6,
-        "h": 3.5,
-        "area": 21
+        "w": 10,
+        "h": 5.5,
+        "area": 55
       },
       {
         "id": "C",
-        "x": 18,
+        "x": 14,
         "y": 0,
-        "w": 4,
+        "w": 8,
         "h": 10,
-        "area": 40
+        "area": 80
       },
       {
         "id": "D",
         "x": 0,
-        "y": 3.5,
-        "w": 18,
-        "h": 6.5,
-        "area": 117
+        "y": 5.5,
+        "w": 14,
+        "h": 4.5,
+        "area": 63
       },
       {
         "id": "E",
         "x": 0,
         "y": 10,
-        "w": 12,
-        "h": 6,
-        "area": 72
+        "w": 4,
+        "h": 3,
+        "area": 12
       },
       {
         "id": "F",
-        "x": 12,
+        "x": 4,
         "y": 10,
-        "w": 10,
-        "h": 6,
-        "area": 60
+        "w": 18,
+        "h": 3,
+        "area": 54
       }
     ],
     "clues": {
-      "B_area": 21,
-      "C_area": 40,
-      "D_area": 117
+      "A_area": 22,
+      "B_area": 55,
+      "D_area": 63
     },
     "question": {
-      "targetId": "A",
-      "type": "w"
+      "targetId": "C",
+      "type": "area"
     },
-    "solution": 12,
+    "solution": 80,
     "spans": [
       {
-        "id": "S1",
-        "axis": "w",
+        "id": "S2",
+        "axis": "h",
         "rectIds": [
           "A",
-          "B"
+          "D"
         ],
-        "side": "top",
-        "value": 18
+        "side": "left",
+        "value": 10
       },
       {
         "id": "S3",
@@ -466,7 +466,7 @@ export const MONTHLY_PUZZLES = [
     ]
   },
   {
-    "id": "monthly_2026_11_9",
+    "id": "monthly_2026_12_9",
     "title": "今月の中級 3: 面積比の交差点",
     "difficulty": "Hard",
     "rects": [
@@ -474,289 +474,95 @@ export const MONTHLY_PUZZLES = [
         "id": "A",
         "x": 0,
         "y": 0,
-        "w": 4,
-        "h": 4.5,
-        "area": 18
+        "w": 12,
+        "h": 6.5,
+        "area": 78
       },
       {
         "id": "B",
-        "x": 4,
+        "x": 12,
         "y": 0,
-        "w": 12,
-        "h": 4.5,
-        "area": 54
+        "w": 10,
+        "h": 6.5,
+        "area": 65
       },
       {
         "id": "C",
-        "x": 16,
+        "x": 22,
         "y": 0,
-        "w": 6,
-        "h": 4.5,
-        "area": 27
+        "w": 12,
+        "h": 6.5,
+        "area": 78
       },
       {
         "id": "D",
         "x": 0,
-        "y": 4.5,
-        "w": 4,
+        "y": 6.5,
+        "w": 12,
         "h": 2.5,
-        "area": 10
+        "area": 30
       },
       {
         "id": "E",
-        "x": 4,
-        "y": 4.5,
-        "w": 18,
+        "x": 12,
+        "y": 6.5,
+        "w": 22,
         "h": 2.5,
-        "area": 45
-      },
-      {
-        "id": "F",
-        "x": 0,
-        "y": 7,
-        "w": 16,
-        "h": 7,
-        "area": 112
-      },
-      {
-        "id": "G",
-        "x": 16,
-        "y": 7,
-        "w": 6,
-        "h": 7,
-        "area": 42
-      }
-    ],
-    "clues": {
-      "A_area": 18,
-      "B_area": 54,
-      "C_area": 27,
-      "E_area": 45
-    },
-    "question": {
-      "targetId": "D",
-      "type": "area"
-    },
-    "solution": 10,
-    "spans": [
-      {
-        "id": "S1",
-        "axis": "w",
-        "rectIds": [
-          "A",
-          "B",
-          "C"
-        ],
-        "side": "top",
-        "value": 22
-      }
-    ]
-  },
-  {
-    "id": "monthly_2026_11_10",
-    "title": "今月の上級 1: 非整数比の回廊",
-    "difficulty": "Expert",
-    "rects": [
-      {
-        "id": "A",
-        "x": 0,
-        "y": 0,
-        "w": 8,
-        "h": 5.25,
-        "area": 42
-      },
-      {
-        "id": "B",
-        "x": 8,
-        "y": 0,
-        "w": 12,
-        "h": 5.25,
-        "area": 63
-      },
-      {
-        "id": "C",
-        "x": 0,
-        "y": 5.25,
-        "w": 8,
-        "h": 2.75,
-        "area": 22
-      },
-      {
-        "id": "D",
-        "x": 8,
-        "y": 5.25,
-        "w": 20,
-        "h": 2.75,
         "area": 55
       },
       {
-        "id": "E",
-        "x": 0,
-        "y": 8,
-        "w": 20,
-        "h": 3,
-        "area": 60
-      },
-      {
         "id": "F",
-        "x": 20,
-        "y": 8,
-        "w": 8,
-        "h": 3,
-        "area": 24
+        "x": 0,
+        "y": 9,
+        "w": 22,
+        "h": 5,
+        "area": 110
       },
       {
         "id": "G",
-        "x": 20,
-        "y": 0,
-        "w": 8,
-        "h": 5.25,
-        "area": 42
-      }
-    ],
-    "clues": {
-      "A_area": 42,
-      "C_area": 22,
-      "D_area": 55
-    },
-    "question": {
-      "targetId": "B",
-      "type": "area"
-    },
-    "solution": 63,
-    "spans": [
-      {
-        "id": "S1",
-        "axis": "w",
-        "rectIds": [
-          "A",
-          "B"
-        ],
-        "side": "top",
-        "value": 20
-      },
-      {
-        "id": "S4",
-        "axis": "w",
-        "rectIds": [
-          "E",
-          "F"
-        ],
-        "side": "bottom",
-        "value": 28
-      }
-    ]
-  },
-  {
-    "id": "monthly_2026_11_11",
-    "title": "今月の上級 2: ずらし煉瓦の迷廊",
-    "difficulty": "Expert",
-    "rects": [
-      {
-        "id": "A",
-        "x": 0,
-        "y": 0,
-        "w": 5.5,
-        "h": 8,
-        "area": 44
-      },
-      {
-        "id": "B",
-        "x": 5.5,
-        "y": 0,
-        "w": 7.5,
-        "h": 8,
+        "x": 22,
+        "y": 9,
+        "w": 12,
+        "h": 5,
         "area": 60
-      },
-      {
-        "id": "C",
-        "x": 13,
-        "y": 0,
-        "w": 8,
-        "h": 8,
-        "area": 64
-      },
-      {
-        "id": "D",
-        "x": 0,
-        "y": 8,
-        "w": 13,
-        "h": 4,
-        "area": 52
-      },
-      {
-        "id": "E",
-        "x": 13,
-        "y": 8,
-        "w": 3.5,
-        "h": 4,
-        "area": 14
-      },
-      {
-        "id": "F",
-        "x": 16.5,
-        "y": 8,
-        "w": 4.5,
-        "h": 10,
-        "area": 45
-      },
-      {
-        "id": "G",
-        "x": 0,
-        "y": 12,
-        "w": 5.5,
-        "h": 6,
-        "area": 33
-      },
-      {
-        "id": "H",
-        "x": 5.5,
-        "y": 12,
-        "w": 11,
-        "h": 6,
-        "area": 66
       }
     ],
     "clues": {
-      "A_area": 44,
-      "B_area": 60,
-      "D_area": 52,
-      "E_area": 14,
-      "G_area": 33,
-      "H_area": 66
+      "A_area": 78,
+      "B_area": 65,
+      "C_area": 78
     },
     "question": {
-      "targetId": "F",
+      "targetId": "E",
       "type": "area"
     },
-    "solution": 45,
+    "solution": 55,
     "spans": [
       {
-        "id": "S3",
+        "id": "S2",
         "axis": "h",
         "rectIds": [
           "A",
           "D"
         ],
         "side": "left",
-        "value": 12
+        "value": 9
       },
       {
-        "id": "S5",
+        "id": "S3",
         "axis": "w",
         "rectIds": [
-          "G",
-          "H",
-          "F"
+          "F",
+          "G"
         ],
         "side": "bottom",
-        "value": 21
+        "value": 34
       }
     ]
   },
   {
-    "id": "monthly_2026_11_12",
-    "title": "今月の上級 3: 四重風車の要塞",
+    "id": "monthly_2026_12_10",
+    "title": "今月の上級 1: 四重風車の要塞",
     "difficulty": "Expert",
     "rects": [
       {
@@ -787,17 +593,17 @@ export const MONTHLY_PUZZLES = [
         "id": "D",
         "x": 0,
         "y": 6.5,
-        "w": 8,
-        "h": 10.5,
-        "area": 84
+        "w": 4,
+        "h": 7.5,
+        "area": 30
       },
       {
         "id": "E",
-        "x": 8,
+        "x": 4,
         "y": 6.5,
-        "w": 4,
+        "w": 8,
         "h": 3.5,
-        "area": 14
+        "area": 28
       },
       {
         "id": "F",
@@ -809,133 +615,486 @@ export const MONTHLY_PUZZLES = [
       },
       {
         "id": "G",
-        "x": 8,
+        "x": 4,
         "y": 10,
-        "w": 10,
-        "h": 7,
-        "area": 70
+        "w": 14,
+        "h": 4,
+        "area": 56
       },
       {
         "id": "H",
         "x": 18,
         "y": 10,
         "w": 4,
-        "h": 7,
-        "area": 28
+        "h": 4,
+        "area": 16
       }
     ],
     "clues": {
-      "B_area": 39,
-      "E_area": 14,
-      "F_area": 21,
-      "G_area": 70,
-      "H_area": 28
+      "A_area": 78,
+      "C_area": 40,
+      "D_area": 30,
+      "G_area": 56,
+      "H_area": 16
     },
     "question": {
-      "targetId": "C",
+      "targetId": "B",
       "type": "area"
     },
-    "solution": 40
+    "solution": 39,
+    "spans": [
+      {
+        "id": "S1",
+        "axis": "w",
+        "rectIds": [
+          "A",
+          "B"
+        ],
+        "side": "top",
+        "value": 18
+      },
+      {
+        "id": "S2",
+        "axis": "h",
+        "rectIds": [
+          "A",
+          "D"
+        ],
+        "side": "left",
+        "value": 14
+      }
+    ]
   },
   {
-    "id": "monthly_2026_11_13",
-    "title": "今月の達人 1: 段差連鎖の迷宮",
-    "difficulty": "Grandmaster",
+    "id": "monthly_2026_12_11",
+    "title": "今月の上級 2: 二段交差の要塞",
+    "difficulty": "Expert",
     "rects": [
       {
         "id": "A",
-        "x": 6,
+        "x": 0,
         "y": 0,
         "w": 8,
-        "h": 5.5,
-        "area": 44
+        "h": 4.5,
+        "area": 36
       },
       {
         "id": "B",
-        "x": 14,
+        "x": 8,
         "y": 0,
         "w": 4,
-        "h": 12,
-        "area": 48
+        "h": 4.5,
+        "area": 18
       },
       {
         "id": "C",
-        "x": 18,
+        "x": 12,
         "y": 0,
-        "w": 8,
-        "h": 5.5,
-        "area": 44
+        "w": 6,
+        "h": 7,
+        "area": 42
       },
       {
         "id": "D",
         "x": 0,
-        "y": 5.5,
-        "w": 14,
-        "h": 6.5,
-        "area": 91
+        "y": 4.5,
+        "w": 8,
+        "h": 10,
+        "area": 80
       },
       {
         "id": "E",
-        "x": 18,
-        "y": 5.5,
-        "w": 8,
-        "h": 9,
-        "area": 72
-      },
-      {
-        "id": "F",
-        "x": 0,
-        "y": 12,
-        "w": 6,
-        "h": 2.5,
-        "area": 15
-      },
-      {
-        "id": "G",
-        "x": 6,
-        "y": 12,
-        "w": 8,
-        "h": 9,
-        "area": 72
-      },
-      {
-        "id": "H",
-        "x": 14,
-        "y": 12,
+        "x": 8,
+        "y": 4.5,
         "w": 4,
         "h": 2.5,
         "area": 10
       },
       {
-        "id": "I",
-        "x": 0,
-        "y": 14.5,
-        "w": 6,
-        "h": 6.5,
-        "area": 39
+        "id": "F",
+        "x": 8,
+        "y": 7,
+        "w": 10,
+        "h": 7.5,
+        "area": 75
       },
       {
-        "id": "J",
-        "x": 14,
+        "id": "G",
+        "x": 0,
         "y": 14.5,
-        "w": 4,
-        "h": 6.5,
-        "area": 26
+        "w": 12,
+        "h": 4.5,
+        "area": 54
+      },
+      {
+        "id": "H",
+        "x": 12,
+        "y": 14.5,
+        "w": 6,
+        "h": 4.5,
+        "area": 27
+      }
+    ],
+    "clues": {
+      "A_area": 36,
+      "B_area": 18,
+      "C_area": 42,
+      "E_area": 10,
+      "F_area": 75
+    },
+    "question": {
+      "targetId": "D",
+      "type": "area"
+    },
+    "solution": 80
+  },
+  {
+    "id": "monthly_2026_12_12",
+    "title": "今月の上級 3: ずらし煉瓦の迷廊",
+    "difficulty": "Expert",
+    "rects": [
+      {
+        "id": "A",
+        "x": 0,
+        "y": 0,
+        "w": 5.5,
+        "h": 8,
+        "area": 44
+      },
+      {
+        "id": "B",
+        "x": 5.5,
+        "y": 0,
+        "w": 4.5,
+        "h": 8,
+        "area": 36
+      },
+      {
+        "id": "C",
+        "x": 10,
+        "y": 0,
+        "w": 7,
+        "h": 8,
+        "area": 56
+      },
+      {
+        "id": "D",
+        "x": 0,
+        "y": 8,
+        "w": 10,
+        "h": 6,
+        "area": 60
+      },
+      {
+        "id": "E",
+        "x": 10,
+        "y": 8,
+        "w": 4.5,
+        "h": 6,
+        "area": 27
+      },
+      {
+        "id": "F",
+        "x": 14.5,
+        "y": 8,
+        "w": 2.5,
+        "h": 10,
+        "area": 25
+      },
+      {
+        "id": "G",
+        "x": 0,
+        "y": 14,
+        "w": 5.5,
+        "h": 4,
+        "area": 22
+      },
+      {
+        "id": "H",
+        "x": 5.5,
+        "y": 14,
+        "w": 9,
+        "h": 4,
+        "area": 36
       }
     ],
     "clues": {
       "A_area": 44,
-      "B_area": 48,
-      "D_area": 91,
-      "E_area": 72,
-      "H_area": 10,
-      "J_area": 26
+      "B_area": 36,
+      "C_area": 56,
+      "E_area": 27
     },
     "question": {
-      "targetId": "C",
+      "targetId": "F",
       "type": "area"
     },
-    "solution": 44,
+    "solution": 25,
+    "spans": [
+      {
+        "id": "S1",
+        "axis": "w",
+        "rectIds": [
+          "A",
+          "B"
+        ],
+        "side": "top",
+        "value": 10
+      },
+      {
+        "id": "S3",
+        "axis": "h",
+        "rectIds": [
+          "A",
+          "D"
+        ],
+        "side": "left",
+        "value": 14
+      },
+      {
+        "id": "S4",
+        "axis": "h",
+        "rectIds": [
+          "D",
+          "G"
+        ],
+        "side": "left",
+        "value": 10
+      }
+    ]
+  },
+  {
+    "id": "monthly_2026_12_13",
+    "title": "今月の達人 1: コの字回廊の要塞",
+    "difficulty": "Grandmaster",
+    "rects": [
+      {
+        "id": "A",
+        "x": 0,
+        "y": 0,
+        "w": 5.5,
+        "h": 4,
+        "area": 22
+      },
+      {
+        "id": "B",
+        "x": 5.5,
+        "y": 0,
+        "w": 11,
+        "h": 4,
+        "area": 44
+      },
+      {
+        "id": "C",
+        "x": 16.5,
+        "y": 0,
+        "w": 7.5,
+        "h": 4,
+        "area": 30
+      },
+      {
+        "id": "D",
+        "x": 0,
+        "y": 4,
+        "w": 13,
+        "h": 8,
+        "area": 104
+      },
+      {
+        "id": "E",
+        "x": 13,
+        "y": 4,
+        "w": 3.5,
+        "h": 8,
+        "area": 28
+      },
+      {
+        "id": "F",
+        "x": 0,
+        "y": 12,
+        "w": 5.5,
+        "h": 14,
+        "area": 77
+      },
+      {
+        "id": "G",
+        "x": 5.5,
+        "y": 12,
+        "w": 7.5,
+        "h": 6,
+        "area": 45
+      },
+      {
+        "id": "H",
+        "x": 13,
+        "y": 12,
+        "w": 3.5,
+        "h": 6,
+        "area": 21
+      },
+      {
+        "id": "I",
+        "x": 5.5,
+        "y": 18,
+        "w": 11,
+        "h": 8,
+        "area": 88
+      },
+      {
+        "id": "J",
+        "x": 16.5,
+        "y": 18,
+        "w": 7.5,
+        "h": 8,
+        "area": 60
+      }
+    ],
+    "clues": {
+      "B_area": 44,
+      "F_area": 77,
+      "G_area": 45,
+      "H_area": 21,
+      "I_area": 88,
+      "J_area": 60
+    },
+    "question": {
+      "targetId": "A",
+      "type": "area"
+    },
+    "solution": 22,
+    "spans": [
+      {
+        "id": "S3",
+        "axis": "h",
+        "rectIds": [
+          "A",
+          "D",
+          "F"
+        ],
+        "side": "left",
+        "value": 26
+      },
+      {
+        "id": "S4",
+        "axis": "h",
+        "rectIds": [
+          "E",
+          "H"
+        ],
+        "side": "right",
+        "value": 14
+      },
+      {
+        "id": "S5",
+        "axis": "w",
+        "rectIds": [
+          "F",
+          "I",
+          "J"
+        ],
+        "side": "bottom",
+        "value": 24
+      }
+    ]
+  },
+  {
+    "id": "monthly_2026_12_14",
+    "title": "今月の達人 2: 中空回廊の迷宮",
+    "difficulty": "Grandmaster",
+    "rects": [
+      {
+        "id": "A",
+        "x": 0,
+        "y": 0,
+        "w": 6,
+        "h": 2.5,
+        "area": 15
+      },
+      {
+        "id": "B",
+        "x": 6,
+        "y": 0,
+        "w": 10,
+        "h": 2.5,
+        "area": 25
+      },
+      {
+        "id": "C",
+        "x": 16,
+        "y": 0,
+        "w": 4,
+        "h": 7,
+        "area": 28
+      },
+      {
+        "id": "D",
+        "x": 0,
+        "y": 2.5,
+        "w": 6,
+        "h": 7,
+        "area": 42
+      },
+      {
+        "id": "E",
+        "x": 10,
+        "y": 2.5,
+        "w": 6,
+        "h": 4.5,
+        "area": 27
+      },
+      {
+        "id": "F",
+        "x": 6,
+        "y": 7,
+        "w": 4,
+        "h": 2.5,
+        "area": 10
+      },
+      {
+        "id": "G",
+        "x": 10,
+        "y": 7,
+        "w": 10,
+        "h": 2.5,
+        "area": 25
+      },
+      {
+        "id": "H",
+        "x": 0,
+        "y": 9.5,
+        "w": 10,
+        "h": 7.5,
+        "area": 75
+      },
+      {
+        "id": "I",
+        "x": 10,
+        "y": 9.5,
+        "w": 6,
+        "h": 7.5,
+        "area": 45
+      },
+      {
+        "id": "J",
+        "x": 16,
+        "y": 9.5,
+        "w": 4,
+        "h": 7.5,
+        "area": 30
+      }
+    ],
+    "clues": {
+      "A_area": 15,
+      "D_area": 42,
+      "E_area": 27,
+      "F_area": 10,
+      "H_area": 75,
+      "J_area": 30
+    },
+    "question": {
+      "targetId": "B",
+      "type": "area"
+    },
+    "solution": 25,
     "spans": [
       {
         "id": "S1",
@@ -947,261 +1106,6 @@ export const MONTHLY_PUZZLES = [
         ],
         "side": "top",
         "value": 20
-      },
-      {
-        "id": "S4",
-        "axis": "w",
-        "rectIds": [
-          "I",
-          "G",
-          "J"
-        ],
-        "side": "bottom",
-        "value": 18
-      },
-      {
-        "id": "S5",
-        "axis": "h",
-        "rectIds": [
-          "F",
-          "I"
-        ],
-        "side": "left",
-        "value": 9
-      }
-    ]
-  },
-  {
-    "id": "monthly_2026_11_14",
-    "title": "今月の達人 2: 幾何学極致の迷宮",
-    "difficulty": "Grandmaster",
-    "rects": [
-      {
-        "id": "A",
-        "x": 0,
-        "y": 0,
-        "w": 4,
-        "h": 2.5,
-        "area": 10
-      },
-      {
-        "id": "B",
-        "x": 4,
-        "y": 0,
-        "w": 12,
-        "h": 2.5,
-        "area": 30
-      },
-      {
-        "id": "C",
-        "x": 16,
-        "y": 0,
-        "w": 6,
-        "h": 6,
-        "area": 36
-      },
-      {
-        "id": "D",
-        "x": 0,
-        "y": 2.5,
-        "w": 4,
-        "h": 10,
-        "area": 40
-      },
-      {
-        "id": "E",
-        "x": 4,
-        "y": 2.5,
-        "w": 12,
-        "h": 3.5,
-        "area": 42
-      },
-      {
-        "id": "F",
-        "x": 22,
-        "y": 2.5,
-        "w": 8,
-        "h": 3.5,
-        "area": 28
-      },
-      {
-        "id": "G",
-        "x": 16,
-        "y": 6,
-        "w": 14,
-        "h": 6.5,
-        "area": 91
-      },
-      {
-        "id": "H",
-        "x": 0,
-        "y": 12.5,
-        "w": 16,
-        "h": 7.5,
-        "area": 120
-      },
-      {
-        "id": "I",
-        "x": 16,
-        "y": 12.5,
-        "w": 6,
-        "h": 7.5,
-        "area": 45
-      },
-      {
-        "id": "J",
-        "x": 22,
-        "y": 12.5,
-        "w": 8,
-        "h": 7.5,
-        "area": 60
-      }
-    ],
-    "clues": {
-      "A_area": 10,
-      "B_area": 30,
-      "D_area": 40,
-      "G_area": 91
-    },
-    "question": {
-      "targetId": "E",
-      "type": "area"
-    },
-    "solution": 42,
-    "spans": [
-      {
-        "id": "S4",
-        "axis": "w",
-        "rectIds": [
-          "H",
-          "I",
-          "J"
-        ],
-        "side": "bottom",
-        "value": 30
-      },
-      {
-        "id": "S5",
-        "axis": "w",
-        "rectIds": [
-          "A",
-          "B"
-        ],
-        "side": "top",
-        "value": 16
-      }
-    ]
-  },
-  {
-    "id": "monthly_2026_11_15",
-    "title": "今月の達人 3: 中空回廊の迷宮",
-    "difficulty": "Grandmaster",
-    "rects": [
-      {
-        "id": "A",
-        "x": 0,
-        "y": 0,
-        "w": 6,
-        "h": 2.5,
-        "area": 15
-      },
-      {
-        "id": "B",
-        "x": 6,
-        "y": 0,
-        "w": 14,
-        "h": 2.5,
-        "area": 35
-      },
-      {
-        "id": "C",
-        "x": 20,
-        "y": 0,
-        "w": 8,
-        "h": 10,
-        "area": 80
-      },
-      {
-        "id": "D",
-        "x": 0,
-        "y": 2.5,
-        "w": 6,
-        "h": 12,
-        "area": 72
-      },
-      {
-        "id": "E",
-        "x": 14,
-        "y": 2.5,
-        "w": 6,
-        "h": 7.5,
-        "area": 45
-      },
-      {
-        "id": "F",
-        "x": 6,
-        "y": 10,
-        "w": 8,
-        "h": 4.5,
-        "area": 36
-      },
-      {
-        "id": "G",
-        "x": 14,
-        "y": 10,
-        "w": 14,
-        "h": 4.5,
-        "area": 63
-      },
-      {
-        "id": "H",
-        "x": 0,
-        "y": 14.5,
-        "w": 14,
-        "h": 6.5,
-        "area": 91
-      },
-      {
-        "id": "I",
-        "x": 14,
-        "y": 14.5,
-        "w": 6,
-        "h": 6.5,
-        "area": 39
-      },
-      {
-        "id": "J",
-        "x": 20,
-        "y": 14.5,
-        "w": 8,
-        "h": 6.5,
-        "area": 52
-      }
-    ],
-    "clues": {
-      "A_area": 15,
-      "B_area": 35,
-      "C_area": 80,
-      "G_area": 63,
-      "H_area": 91,
-      "I_area": 39
-    },
-    "question": {
-      "targetId": "D",
-      "type": "area"
-    },
-    "solution": 72,
-    "spans": [
-      {
-        "id": "S1",
-        "axis": "w",
-        "rectIds": [
-          "A",
-          "B",
-          "C"
-        ],
-        "side": "top",
-        "value": 28
       },
       {
         "id": "S2",
@@ -1212,7 +1116,7 @@ export const MONTHLY_PUZZLES = [
           "H"
         ],
         "side": "left",
-        "value": 21
+        "value": 17
       },
       {
         "id": "S5",
@@ -1222,7 +1126,123 @@ export const MONTHLY_PUZZLES = [
           "I"
         ],
         "side": "bottom",
-        "value": 20
+        "value": 16
+      }
+    ]
+  },
+  {
+    "id": "monthly_2026_12_15",
+    "title": "今月の達人 3: 風車欠けの要塞",
+    "difficulty": "Grandmaster",
+    "rects": [
+      {
+        "id": "A",
+        "x": 0,
+        "y": 0,
+        "w": 12,
+        "h": 8,
+        "area": 96
+      },
+      {
+        "id": "B",
+        "x": 12,
+        "y": 0,
+        "w": 6.5,
+        "h": 12,
+        "area": 78
+      },
+      {
+        "id": "C",
+        "x": 0,
+        "y": 8,
+        "w": 6.5,
+        "h": 10,
+        "area": 65
+      },
+      {
+        "id": "D",
+        "x": 6.5,
+        "y": 8,
+        "w": 5.5,
+        "h": 4,
+        "area": 22
+      },
+      {
+        "id": "E",
+        "x": 18.5,
+        "y": 8,
+        "w": 3.5,
+        "h": 4,
+        "area": 14
+      },
+      {
+        "id": "F",
+        "x": 6.5,
+        "y": 12,
+        "w": 12,
+        "h": 6,
+        "area": 72
+      },
+      {
+        "id": "G",
+        "x": 18.5,
+        "y": 12,
+        "w": 3.5,
+        "h": 14,
+        "area": 49
+      },
+      {
+        "id": "H",
+        "x": 6.5,
+        "y": 18,
+        "w": 5.5,
+        "h": 8,
+        "area": 44
+      },
+      {
+        "id": "I",
+        "x": 12,
+        "y": 18,
+        "w": 6.5,
+        "h": 8,
+        "area": 52
+      }
+    ],
+    "clues": {
+      "B_area": 78,
+      "C_area": 65,
+      "D_area": 22,
+      "E_area": 14,
+      "F_area": 72,
+      "G_area": 49,
+      "H_area": 44,
+      "I_area": 52
+    },
+    "question": {
+      "targetId": "A",
+      "type": "w"
+    },
+    "solution": 12,
+    "spans": [
+      {
+        "id": "S2",
+        "axis": "h",
+        "rectIds": [
+          "A",
+          "C"
+        ],
+        "side": "left",
+        "value": 18
+      },
+      {
+        "id": "S3",
+        "axis": "h",
+        "rectIds": [
+          "E",
+          "G"
+        ],
+        "side": "right",
+        "value": 18
       }
     ]
   }
